@@ -29,4 +29,8 @@ pub mod anchor_core_staking {
             ctx.bumps.config,
         )
     }
+
+    pub fn stake(ctx: Context<Stake>) -> Result<()> {
+        ctx.accounts.stake(ctx.bumps.update_authority)
+    }
 }

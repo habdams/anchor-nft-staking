@@ -30,7 +30,25 @@ pub mod anchor_core_staking {
         )
     }
 
+    pub fn create_collection(
+        ctx: Context<CreateCollection>,
+        name: String,
+        uri: String,
+    ) -> Result<()> {
+        ctx.accounts
+            .create_collection(name, uri, ctx.bumps.update_authority)
+    }
+
     pub fn stake(ctx: Context<Stake>) -> Result<()> {
         ctx.accounts.stake(ctx.bumps.update_authority)
+    }
+
+    pub fn mint_asset(ctx: Context<MintAsset>, name: String, uri: String) -> Result<()> {
+        ctx.accounts
+            .mint_asset(name, uri, ctx.bumps.update_authority)
+    }
+
+    pub fn claim_rewards(ctx: Context<ClaimRewards>) -> Result<()> {
+        ctx.accounts.claim_rewards(ctx.bumps.update_authority)
     }
 }

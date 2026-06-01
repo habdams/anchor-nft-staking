@@ -1,16 +1,32 @@
+#![allow(unexpected_cfgs, deprecated, ambiguous_glob_reexports)]
+
+pub mod constants;
+pub mod error;
+pub mod instructions;
+pub mod state;
+
 use anchor_lang::prelude::*;
 
-declare_id!("Cku5usW12ykeMjH4nRNitmeqXB9RD8jTXxrNGMPWvLWr");
+pub use constants::*;
+pub use instructions::*;
+pub use state::*;
+
+declare_id!("5Y27oQm4eb8njVu9awkQzotYA7fZChjCDLVVQUpUTUXq");
 
 #[program]
-pub mod anchor_nft_staking {
+pub mod anchor_core_staking {
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        msg!("Greetings from: {:?}", ctx.program_id);
-        Ok(())
+    pub fn initialize(
+        ctx: Context<Initialize>,
+        rewards_bps: u16,
+        freeze_period: u16,
+    ) -> Result<()> {
+        ctx.accounts.initialize(
+            rewards_bps,
+            freeze_period,
+            ctx.bumps.rewards_mint,
+            ctx.bumps.config,
+        )
     }
 }
-
-#[derive(Accounts)]
-pub struct Initialize {}
